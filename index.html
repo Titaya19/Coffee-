@@ -1,310 +1,179 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lamoon Café</title>
+  <meta charset="UTF-8">
+  <title>Lamoon Cafe</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Sarabun:wght@300;400;700&display=swap" rel="stylesheet">
+  <!-- Google Fonts 2 แบบ -->
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600&family=Kanit:wght@300;500;700&display=swap" rel="stylesheet">
 
-    <style>
-        body {
-            font-family: 'Sarabun', sans-serif;
-            background-color: #faf6f2;
+  <!-- Custom Theme สีร้านกาแฟ -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            coffee: '#8B5E3C',
+            cream: '#F7EFE5',
+            green: '#3E7046',
+            sage: '#A3B18A'
+          },
+          fontFamily: {
+            prompt: ['Prompt', 'sans-serif'],
+            kanit: ['Kanit', 'sans-serif']
+          }
         }
-        h1, h2, h3 {
-            font-family: 'Poppins', sans-serif;
-        }
-
-        /* Banner Carousel */
-        .banner {
-            height: 420px;
-            background-size: cover;
-            background-position: center;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            color: #ffffff;
-            text-shadow: 3px 3px 10px rgba(0,0,0,0.8);
-        }
-        .banner-content {
-            text-align: center;
-            padding: 20px;
-            z-index: 2;
-        }
-        .banner-logo {
-            width: 85px;
-            margin-bottom: 10px;
-            filter: drop-shadow(3px 3px 8px black);
-        }
-        .banner h1 {
-            font-size: 56px;
-            font-weight: 700;
-        }
-        .banner p {
-            font-size: 22px;
-        }
-
-        .promo-img {
-            height: 180px;
-            object-fit: cover;
-        }
-        .menu-img {
-            height: 200px;
-            object-fit: cover;
-        }
-
-        footer {
-            background: #1f0702e0;
-            color: white;
-            padding: 20px 0;
-        }
-        .logo {
-            display: flex;
-            align-items: center;
-            font-family: 'Poppins', sans-serif;
-            font-weight: 700;
-            font-size: 22px;
-            color: #f9e0c6 !important;
-        }
-        .logo-icon {
-            width: 32px;
-            height: 32px;
-            margin-right: 8px;
-        }
-    </style>
+      }
+    }
+  </script>
 </head>
 
-<body>
+<body class="bg-cream font-kanit">
 
-<!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-        <a class="navbar-brand logo" href="#">
-            <img src="https://cdn-icons-png.flaticon.com/512/4151/4151022.png" class="logo-icon">
-            Lamoon Café
-        </a>
-        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div id="navbarNav" class="collapse navbar-collapse">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="#menu">เมนู</a></li>
-                <li class="nav-item"><a class="nav-link" href="#promo">โปรโมชัน</a></li>
-                <li class="nav-item"><a class="nav-link" href="#contact">ติดต่อ</a></li>
-            </ul>
-        </div>
+<!-- ================= NAVBAR ================= -->
+<nav class="bg-coffee text-white">
+  <div class="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
+    <div class="text-xl font-bold font-prompt">Lamoon Cafe</div>
+    <div class="space-x-4 hidden md:block">
+      <a class="hover:text-sage">หน้าแรก</a>
+      <a class="hover:text-sage">ที่อยู่</a>
+      <a class="hover:text-sage">เบอร์โทร</a>
+      <a class="hover:text-sage">FB</a>
+      <a class="hover:text-sage">Line</a>
+      <a class="hover:text-sage">ติดต่อ</a>
     </div>
+  </div>
 </nav>
 
-<!--  BANNER CAROUSEL (ใหม่ 3 รูป ข้อความ+โลโก้) -->
-<div class="container my-4">
-    <div id="bannerCarousel" class="carousel slide" data-bs-ride="carousel">
-
-        <div class="carousel-inner">
-
-            <!-- Slide 1 -->
-            <div class="carousel-item active">
-                <div class="banner" style="background-image:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93');">
-                    <div class="banner-content">
-                        <h1>Lamoon Café</h1>
-                        <p>หอมละมุน ทุกแก้ว อบอุ่นทุกใจ</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Slide 2 -->
-            <div class="carousel-item">
-                <div class="banner" style="background-image:url('images/coffee-beans-1448x543.jpg');">
-                    <div class="banner-content">
-                        <h1>เมล็ดกาแฟคั่วสด</h1>
-                        <p>กาแฟที่รังสรรค์ด้วยความใส่ใจ</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Slide 3 -->
-            <div class="carousel-item">
-                <div class="banner" style="background-image:url('images/stylish-coffee-shop-featuring-cozy-atmosphere_1235831-283143.jpg');">
-                    <div class="banner-content">
-                        <h1>บรรยากาศอบอุ่น</h1>
-                        <p>เสิร์ฟความสุขให้คุณทุกวัน</p>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- ปุ่มเลื่อนซ้ายขวา -->
-        <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon"></span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
-            <span class="carousel-control-next-icon"></span>
-        </button>
-    </div>
-</div>
-
-<!--  Promo Slide ข้อความเลื่อน -->
-<div class="container mb-4">
-    <div id="promoSlide" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2000"
-         style="background:#794c44; color:#ffffff; border-radius:8px;">
-        <div class="carousel-inner text-center p-2 fw-bold">
-            <div class="carousel-item active"> เปิดร้านใหม่! ลดทุกเมนู 20% ตลอดเดือนนี้</div>
-            <div class="carousel-item"> ซื้อ 1 แถม 1 ทุกวันจันทร์ – เฉพาะเมนูเครื่องดื่มร้อน</div>
-            <div class="carousel-item"> เช็คอินในแฟนเพจ รับส่วนลด 10 บาททันที!</div>
-        </div>
-    </div>
-</div>
-
-<!-- PROMOTION -->
-<section id="promo" class="container my-5">
-    <h2 class="mb-4 text-center">โปรโมชั่นพิเศษ</h2>
-    <div class="row g-4">
-
-        <div class="col-md-4">
-            <div class="card shadow">
-                <img src="images/shutterstock_1433030078.jpeg" class="promo-img card-img-top">
-                <div class="card-body">
-                    <h5>ซื้อ 1 แถม 1</h5>
-                    <p>ทุกเมนูร้อน เฉพาะวันจันทร์</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card shadow">
-                <img src="images/istockphoto-668030702-612x612.jpg" class="promo-img card-img-top">
-                <div class="card-body">
-                    <h5>ส่วนลด 20%</h5>
-                    <p>เมนูเย็นทุกรายการ</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card shadow">
-                <img src="images/Food_Coffee_shutterstock_548869246.jpg" class="promo-img card-img-top">
-                <div class="card-body">
-                    <h5>สมาชิกใหม่รับฟรี!</h5>
-                    <p>อัพไซส์แก้วฟรี 1 ครั้ง</p>
-                </div>
-            </div>
-        </div>
-
-    </div>
+<!-- ================= BANNER ร้าน ================= -->
+<section class="w-full">
+  <img src="images/coffee-beans-1448x543.jpg"
+       class="w-full h-[250px] md:h-[400px] object-cover border-b-8 border-green">
 </section>
 
-<!-- MENU -->
-<section id="menu" class="container my-5">
-    <h2 class="text-center mb-4">เมนูร้าน</h2>
-    <div class="row g-4">
+<!-- ================= PROMOTION แนวนอน ================= -->
+<section class="max-w-6xl mx-auto py-10 px-4">
+  <h2 class="text-2xl font-prompt text-coffee mb-4">โปรโมชั่นวันนี้</h2>
 
-        <div class="col-md-4 col-lg-3">
-            <div class="card shadow-sm">
-                <img src="images/ลาเต้.webp" class="menu-img card-img-top">
-                <div class="card-body">
-                    <h5 class="fw-bold">ลาเต้</h5>
-                    <p>ราคา 65 บาท</p>
-                    <a href="#" class="btn btn-primary">ดูรายละเอียด</a>
-                </div>
-            </div>
-        </div>
+  <div class="flex gap-4 overflow-x-auto pb-3">
 
-        <div class="col-md-4 col-lg-3">
-            <div class="card shadow-sm">
-                <img src="images/คาปูชิโน่.webp" class="menu-img card-img-top">
-                <div class="card-body">
-                    <h5 class="fw-bold">คาปูชิโน่</h5>
-                    <p>ราคา 70 บาท</p>
-                    <a href="#" class="btn btn-primary">ดูรายละเอียด</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4 col-lg-3">
-            <div class="card shadow-sm">
-                <img src="images/มอคค่า.webp" class="menu-img card-img-top">
-                <div class="card-body">
-                    <h5 class="fw-bold">มอคค่า</h5>
-                    <p>ราคา 75 บาท</p>
-                    <a href="#" class="btn btn-primary">ดูรายละเอียด</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4 col-lg-3">
-            <div class="card shadow-sm">
-                <img src="images/อเมริกาโน่.jpeg" class="menu-img card-img-top">
-                <div class="card-body">
-                    <h5 class="fw-bold">อเมริกาโน่</h5>
-                    <p>ราคา 55 บาท</p>
-                    <a href="#" class="btn btn-primary">ดูรายละเอียด</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4 col-lg-3">
-            <div class="card shadow-sm">
-                <img src="images/ชาไทย.jpg" class="menu-img card-img-top">
-                <div class="card-body">
-                    <h5 class="fw-bold">ชาไทย</h5>
-                    <p>ราคา 50 บาท</p>
-                    <a href="#" class="btn btn-primary">ดูรายละเอียด</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4 col-lg-3">
-            <div class="card shadow-sm">
-                <img src="images/ชาเขียว.jpg" class="menu-img card-img-top">
-                <div class="card-body">
-                    <h5 class="fw-bold">ชาเขียว</h5>
-                    <p>ราคา 65 บาท</p>
-                    <a href="#" class="btn btn-primary">ดูรายละเอียด</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4 col-lg-3">
-            <div class="card shadow-sm">
-                <img src="images/ชานมไข่มุก.jpg" class="menu-img card-img-top">
-                <div class="card-body">
-                    <h5 class="fw-bold">ชานมไข่มุก</h5>
-                    <p>ราคา 55 บาท</p>
-                    <a href="#" class="btn btn-primary">ดูรายละเอียด</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4 col-lg-3">
-            <div class="card shadow-sm">
-                <img src="images/ชามะนาว.jpg" class="menu-img card-img-top">
-                <div class="card-body">
-                    <h5 class="fw-bold">ชามะนาว</h5>
-                    <p>ราคา 45 บาท</p>
-                    <a href="#" class="btn btn-primary">ดูรายละเอียด</a>
-                </div>
-            </div>
-        </div>
-
+    <!-- Promotion Card -->
+    <div class="min-w-[260px] h-48 bg-sage rounded-xl shadow-md overflow-hidden flex-shrink-0">
+      <img src="images/PD_Image_Drinks1Free1(970x600)-Kr7MnFNq351740651390.webp"
+           class="w-full h-full object-cover">
     </div>
+
+    <div class="min-w-[260px] h-48 bg-sage rounded-xl shadow-md overflow-hidden flex-shrink-0">
+      <img src="images/ลด.png"
+           class="w-full h-full object-cover">
+    </div>
+
+    <div class="min-w-[260px] h-48 bg-sage rounded-xl shadow-md overflow-hidden flex-shrink-0">
+      <img src="images/images.jpeg"
+           class="w-full h-full object-cover">
+    </div>
+
+  </div>
 </section>
 
-<!-- CONTACT / FOOTER -->
-<footer id="contact" class="text-center">
-    <p class="fw-bold">Lamoon Café</p>
-    <p>ที่อยู่ : 22/3 ถนนกาแฟสด อ.บางเลน จ.นครปฐม</p>
-    <p>📞 088-888-8888 | FB: Lamoon Café | Line: @Lamoon Café | X: @LamoonCafé</p>
+<!-- ================= MENU CARD 8 ใบ ================= -->
+<section class="max-w-6xl mx-auto px-4 py-12">
+  <h2 class="text-2xl font-prompt text-coffee mb-6">เมนูแนะนำ</h2>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+    <!-- Card 1 -->
+    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:scale-105 duration-300">
+      <img src="images/ลาเต้.webp" class="w-full h-48 object-cover">
+      <div class="p-5">
+        <h5 class="text-lg font-bold">ลาเต้</h5>
+        <p class="text-green font-bold mt-1">฿55</p>
+        <button class="mt-4 bg-coffee text-white py-2 px-4 rounded w-full">กดสั่ง</button>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:scale-105 duration-300">
+      <img src="images/คาปูชิโน่.webp" class="w-full h-48 object-cover">
+      <div class="p-5">
+        <h5 class="text-lg font-bold">คาปูชิโน่</h5>
+        <p class="text-green font-bold mt-1">฿65</p>
+        <button class="mt-4 bg-coffee text-white py-2 px-4 rounded w-full">กดสั่ง</button>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:scale-105 duration-300">
+      <img src="images/มอคค่า.webp" class="w-full h-48 object-cover">
+      <div class="p-5">
+        <h5 class="text-lg font-bold">มอคค่า</h5>
+        <p class="text-green font-bold mt-1">฿65</p>
+        <button class="mt-4 bg-coffee text-white py-2 px-4 rounded w-full">ดูรายละเอียด</button>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:scale-105 duration-300">
+      <img src="images/อเมริกาโน่.jpeg" class="w-full h-48 object-cover">
+      <div class="p-5">
+        <h5 class="text-lg font-bold">อเมริกาโน่</h5>
+        <p class="text-green font-bold mt-1">฿55</p>
+        <button class="mt-4 bg-coffee text-white py-2 px-4 rounded w-full">กดสั่ง</button>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:scale-105 duration-300">
+      <img src="images/ชาไทย.jpg" class="w-full h-48 object-cover">
+      <div class="p-5">
+        <h5 class="text-lg font-bold">ชาไทย</h5>
+        <p class="text-green font-bold mt-1">฿45</p>
+        <button class="mt-4 bg-coffee text-white py-2 px-4 rounded w-full">กดสั่ง</button>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:scale-105 duration-300">
+      <img src="images/ชาเขียว.jpeg" class="w-full h-48 object-cover">
+      <div class="p-5">
+        <h5 class="text-lg font-bold">ชาเขียว</h5>
+        <p class="text-green font-bold mt-1">฿60</p>
+        <button class="mt-4 bg-coffee text-white py-2 px-4 rounded w-full">กดสั่ง</button>
+      </div>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:scale-105 duration-300">
+      <img src="images/ชานมไข่มุก.jpg" class="w-full h-48 object-cover">
+      <div class="p-5">
+        <h5 class="text-lg font-bold">ชานมไข่มุก</h5>
+        <p class="text-green font-bold mt-1">฿45</p>
+        <button class="mt-4 bg-coffee text-white py-2 px-4 rounded w-full">กดสั่ง</button>
+      </div>
+    </div>
+
+    <!-- Card 8 -->
+    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:scale-105 duration-300">
+      <img src="images/ชามะนาว.jpg" class="w-full h-48 object-cover">
+      <div class="p-5">
+        <h5 class="text-lg font-bold">ชามะนาว</h5>
+        <p class="text-green font-bold mt-1">฿50</p>
+        <button class="mt-4 bg-coffee text-white py-2 px-4 rounded w-full">กดสั่ง</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-coffee text-white text-center py-6">
+  © 2025 Lamoon Cafe
+  22/3 บางเลน นครปฐม 
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
